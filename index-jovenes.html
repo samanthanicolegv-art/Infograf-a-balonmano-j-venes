@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A192F">
+    <!-- CORRECCIÓN #7: Meta description ausente -->
+    <meta name="description" content="Aprende las reglas, la anatomía de la cancha y la táctica del balonmano con un recurso interactivo accesible.">
+    <title>Balonmano Pro — Domina la Cancha</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+
+    <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Balonmano%20Pro%22%2C%22short_name%22%3A%22BMPro%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230A192F%22%2C%22theme_color%22%3A%22%230A192F%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data:image/svg+xml%2C%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20512%20512'%3E%3Crect%20width='512'%20height='512'%20fill='%230A192F'/%3E%3Ccircle%20cx='256'%20cy='256'%20r='120'%20fill='none'%20stroke='%2364FFDA'%20stroke-width='16'/%3E%3Cpath%20d='M200%20200%20L312%20312%20M312%20200%20L200%20312'%20stroke='%2364FFDA'%20stroke-width='16'/%3E%3C/svg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image/svg+xml%22%7D%5D%7D">
+
+    <style>
+        /* CSS VARIABLES - PALETA DE COLORES E-SPORTS / DARK MODE */
+        :root {
+            --bg-main: #0A192F;
+            --bg-card: rgba(23, 42, 69, 0.7);
+            --bg-card-hover: rgba(35, 53, 84, 0.9);
+            --accent-cian: #64FFDA;
+            --text-white: #CCD6F6;
+            /* CORRECCIÓN #8: Contraste de texto mejorado de 4.47:1 a ~5.3:1 */
+            --text-gray: #95A0C0;
+            --accent-error: #FF6B6B;
+            --accent-success: #20BF6B;
+            --border-color: #233554;
+            --font-titles: 'Montserrat', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --transition-smooth: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* RESET GENERAL Y ACCESIBILIDAD */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-family: var(--font-body);
+            background-color: var(--bg-main);
+            color: var(--text-white);
+        }
+
+        body {
+            min-height: 100vh;
+            line-height: 1.6;
+            overflow-x: hidden;
+            padding: 0 1rem;
+        }
+
+        /* FOCO ACCESIBLE */
+        :focus-visible {
+            outline: 3px dashed var(--accent-cian);
+            outline-offset: 4px;
+        }
+
+        /* CORRECCIÓN #6: Skip Link para accesibilidad de teclado */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            background: var(--accent-cian);
+            color: var(--bg-main);
+            padding: 0.75rem 1.5rem;
+            z-index: 9999;
+            font-weight: 700;
+            border-radius: 0 0 8px 0;
+            text-decoration: none;
+            font-family: var(--font-body);
+        }
+
+        .skip-link:focus {
+            left: 0;
+        }
+
+        /* CONTENEDOR PRINCIPAL MAX-WIDTH EDITORIAL */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 0;
+        }
+
+        /* ANIMACIONES REVELACIÓN CON SCROLL */
+        .reveal-node {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: var(--transition-smooth);
+            transition-duration: 0.6s;
+        }
+
+        .reveal-node.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-node {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+        }
+
+        /* 1. HERO SECTION */
+        header.hero {
+            text-align: center;
+            padding: 5rem 1rem 3rem 1rem;
+            position: relative;
+        }
+
+        header.hero h1 {
+            font-family: var(--font-titles);
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: var(--text-white);
+            line-height: 1.1;
+        }
+
+        header.hero h1 span {
+            color: var(--accent-cian);
+            display: block;
+        }
+
+        header.hero .tagline {
+            font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+            color: var(--text-gray);
+            margin-top: 1.5rem;
+            font-weight: 500;
+        }
+
+        /* SECCIONES CONFIGURACIÓN BASE */
+        section {
+            padding: 4rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section h2 {
+            font-family: var(--font-titles);
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        section h2::before {
+            content: '//';
+            color: var(--accent-cian);
+        }
+
+        /* 2. DINÁMICA DE JUEGO (EL OBJETIVO) */
+        .dinamica-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .dinamica-grid {
+                grid-template-columns: 1.2fr 0.8fr;
+            }
+        }
+
+        .dinamica-text {
+            font-size: 1.15rem;
+            color: var(--text-gray);
+        }
+
+        .dinamica-text strong {
+            color: var(--text-white);
+        }
+
+        .dinamica-badge {
+            background: var(--bg-card);
+            border: 2px solid var(--accent-cian);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 200px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .dinamica-badge svg {
+            width: 64px;
+            height: 64px;
+            stroke: var(--accent-cian);
+            margin-bottom: 1rem;
+        }
+
+        /* 3. REGLAS FUNDAMENTALES (GRID MODULAR) */
+        .reglas-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .regla-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: var(--transition-smooth);
+            cursor: default;
+        }
+
+        .regla-card:hover, .regla-card:focus-within {
+            transform: translateY(-5px);
+            border-color: var(--accent-cian);
+            background: var(--bg-card-hover);
+            box-shadow: 0 8px 24px rgba(100, 255, 218, 0.15);
+        }
+
+        .regla-card h3 {
+            font-family: var(--font-titles);
+            color: var(--accent-cian);
+            font-size: 1.4rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .regla-card p {
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+
+        /* 4. ANATOMÍA DE LA CANCHA SVG RESPONSIVE */
+        .cancha-container {
+            width: 100%;
+            overflow-x: auto;
+            background: rgba(10, 25, 47, 0.5);
+            border-radius: 12px;
+            padding: 1rem;
+            border: 1px solid var(--border-color);
+        }
+
+        .cancha-svg {
+            display: block;
+            width: 100%;
+            min-width: 650px;
+            height: auto;
+        }
+
+        /* Clases de interacción del plano SVG */
+        .cancha-interactiva .cancha-label {
+            font-family: var(--font-body);
+            font-weight: 600;
+            font-size: 11px;
+            fill: var(--text-white);
+            pointer-events: none;
+        }
+
+        .cancha-interactiva .interactive-zone {
+            stroke-width: 2;
+            cursor: help;
+            transition: var(--transition-smooth);
+        }
+
+        .cancha-interactiva .interactive-zone:hover,
+        /* CORRECCIÓN #3: Estado focus-visible para zonas interactivas SVG */
+        .cancha-interactiva .interactive-zone:focus-visible {
+            stroke: var(--accent-cian) !important;
+            stroke-width: 4 !important;
+            filter: drop-shadow(0px 0px 8px var(--accent-cian));
+            outline: none; /* Evitar doble contorno con el :focus-visible global */
+        }
+
+        /* Tooltip Flotante para la Cancha */
+        .cancha-tooltip {
+            background: #172A45;
+            border: 1px solid var(--accent-cian);
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            color: var(--text-white);
+            margin-top: 1rem;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        /* 5. EL RETO TÁCTICO (QUIZ DINÁMICO) */
+        .quiz-wrapper {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            max-width: 700px;
+            margin: 0 auto;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+
+        .quiz-progress {
+            font-size: 0.9rem;
+            color: var(--accent-cian);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .quiz-question {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 2rem;
+            line-height: 1.4;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option-btn {
+            background: rgba(10, 25, 47, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.2rem;
+            text-align: left;
+            color: var(--text-white);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            width: 100%;
+            min-height: 44px; /* WCAG Target Area */
+        }
+
+        .option-btn:hover:not([disabled]), .option-btn:focus {
+            border-color: var(--accent-cian);
+            background: rgba(10, 25, 47, 0.9);
+            padding-left: 1.5rem;
+        }
+
+        .option-btn.correct {
+            background: rgba(32, 191, 107, 0.2) !important;
+            border-color: var(--accent-success) !important;
+            color: #fff;
+        }
+
+        .option-btn.incorrect {
+            background: rgba(255, 107, 107, 0.2) !important;
+            border-color: var(--accent-error) !important;
+            color: #fff;
+        }
+
+        .quiz-feedback {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .quiz-feedback.success {
+            display: block;
+            background: rgba(32, 191, 107, 0.1);
+            border-left: 4px solid var(--accent-success);
+            color: var(--text-white);
+        }
+
+        .quiz-feedback.error {
+            display: block;
+            background: rgba(255, 107, 107, 0.1);
+            border-left: 4px solid var(--accent-error);
+            color: var(--text-white);
+        }
+
+        .next-btn {
+            margin-top: 2rem;
+            background: var(--accent-cian);
+            color: var(--bg-main);
+            border: none;
+            border-radius: 8px;
+            padding: 1rem 2rem;
+            font-family: var(--font-titles);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: none;
+            float: right;
+        }
+
+        .next-btn:hover {
+            box-shadow: 0 0 15px var(--accent-cian);
+            transform: scale(1.02);
+        }
+
+        .next-btn:active {
+            transform: scale(0.98);
+        }
+
+        .quiz-clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* 6. TOAST BANNER PWA */
+        .pwa-toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(150%);
+            background: #172A45;
+            border: 1px solid var(--accent-cian);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            z-index: 1000;
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            width: calc(100% - 2rem);
+            max-width: 450px;
+        }
+
+        .pwa-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .pwa-toast p {
+            font-size: 0.95rem;
+            color: var(--text-white);
+            flex-grow: 1;
+        }
+
+        .pwa-btn {
+            background: var(--accent-cian);
+            color: var(--bg-main);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: var(--transition-smooth);
+        }
+
+        .pwa-btn:hover {
+            opacity: 0.9;
+        }
+
+        .pwa-close {
+            background: none;
+            border: none;
+            color: var(--text-gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- CORRECCIÓN #6: Enlace de saltar al contenido principal -->
+    <a href="#objetivo" class="skip-link">Saltar al contenido principal</a>
+
+    <main>
+        <header class="hero">
+            <h1 class="reveal-node">BALONMANO <span>PRO</span></h1>
+            <p class="tagline reveal-node">Domina la cancha, comprende las reglas y piensa como un estratega.</p>
+        </header>
+
+        <section id="objetivo" class="reveal-node" aria-labelledby="ttl-objetivo">
+            <h2 id="ttl-objetivo">Dinámica de Juego</h2>
+            <div class="dinamica-grid">
+                <div class="dinamica-text">
+                    <p>El balonmano es un deporte de equipo ultra dinámico y de ritmo veloz. Se juega en espacios cubiertos y destaca por su alta demanda física, contacto constante y transiciones explosivas. El objetivo esencial es simple pero intenso: <strong>marcar la mayor cantidad de goles</strong> lanzando el balón con las manos directamente dentro de la portería contraria, mientras se defiende de forma férrea el área propia.</p>
+                </div>
+                <div class="dinamica-badge">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.362 5.214A8.252 8.252 0 0 1 12 21 8.252 8.252 0 0 1 8.638 5.214M15.362 5.214a8.25 8.25 0 0 0-6.724 0M15.362 5.214 12 9.5M8.638 5.214 12 9.5M12 9.5V14m0 0 3.362 4.286M12 14l-3.362 4.286m6.724 0a8.25 8.25 0 0 2-6.724 0M12 21V14" />
+                    </svg>
+                    <span style="font-family: var(--font-titles); font-weight:700; color:var(--text-white);">DURACIÓN OFICIAL</span>
+                    <span style="color: var(--accent-cian); font-size:1.5rem; font-weight:800;">2 x 30 MINUTOS</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="reglas" class="reveal-node" aria-labelledby="ttl-reglas">
+            <h2 id="ttl-reglas">La Regla de los Tres</h2>
+            <div class="reglas-grid">
+                <article class="regla-card" tabIndex="0">
+                    <h3>3 Pasos</h3>
+                    <p>Es el límite absoluto que puedes dar caminando o corriendo con el balón en las manos antes de botarlo contra el suelo, pasarlo o tirar a portería.</p>
+                </article>
+                <article class="regla-card" tabIndex="0">
+                    <h3>3 Segundos</h3>
+                    <p>El tiempo máximo permitido para retener el balón de forma estática en las manos sin realizar pases, botes o lanzamientos.</p>
+                </article>
+                <article class="regla-card" tabIndex="0">
+                    <h3>7 Jugadores</h3>
+                    <p>Cada equipo cuenta en la pista con 6 jugadores de campo distribuidos tácticamente más 1 guardameta clave en la zona de meta.</p>
+                </article>
+                <article class="regla-card" tabIndex="0">
+                    <h3>Área Exclusiva</h3>
+                    <!-- CORRECCIÓN #10: Redacción más precisa sobre la zona de 6m -->
+                    <p>Zona de 6 metros reservada exclusivamente al portero. Ni atacantes ni defensores pueden pisarla; los atacantes pueden saltar desde fuera y lanzar antes de tocar el suelo.</p>
+                </article>
+            </div>
+        </section>
+
+        <section id="cancha" class="reveal-node" aria-labelledby="ttl-cancha">
+            <h2 id="ttl-cancha">Anatomía de la Cancha</h2>
+            <p style="color: var(--text-gray); margin-bottom: 1.5rem; font-size: 0.95rem;">Pasa el cursor o presiona sobre las líneas técnicas resaltadas en color rosa para analizar sus dimensiones y funciones en tiempo real:</p>
+            
+            <div class="cancha-container">
+                <!-- CORRECCIÓN #1: Proporción 2:1 (800x400) y CORRECCIÓN #2: Radios reglamentarios exactos -->
+                <svg class="cancha-svg cancha-interactiva" viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Fondo y líneas exteriores -->
+                    <rect width="800" height="400" fill="#0E2443" stroke="#233554" stroke-width="4"/>
+                    <line x1="50" y1="25" x2="750" y2="25" stroke="#CCD6F6" stroke-width="3" />
+                    <line x1="50" y1="375" x2="750" y2="375" stroke="#CCD6F6" stroke-width="3" />
+                    <line x1="50" y1="25" x2="50" y2="375" stroke="#CCD6F6" stroke-width="3" />
+                    <line x1="750" y1="25" x2="750" y2="375" stroke="#CCD6F6" stroke-width="3" />
+                    
+                    <!-- Línea de centro -->
+                    <line x1="400" y1="25" x2="400" y2="375" stroke="#CCD6F6" stroke-width="3" stroke-dasharray="6,4" />
+                    <circle cx="400" cy="200" r="4" fill="#CCD6F6" />
+
+                    <!-- PORTERÍA IZQUIERDA -->
+                    <rect x="25" y="175" width="25" height="50" fill="none" stroke="#FF6B6B" stroke-width="4"/>
+                    
+                    <!-- LÍNEA 6m IZQUIERDA (Radio 105px) -->
+                    <!-- CORRECCIÓN #3: tabindex="0", role="button" y aria-label para accesibilidad de teclado -->
+                    <path d="M 50 95 A 105 105 0 0 1 155 200 L 155 200 A 105 105 0 0 1 50 305" 
+                          fill="none" stroke="#64FFDA" stroke-width="3" class="interactive-zone" 
+                          tabindex="0" role="button" aria-label="Línea de 6 metros izquierda"
+                          data-info="LÍNEA DE 6 METROS (ÁREA DE PORTERÍA): Espacio exclusivo del portero. Los atacantes pueden saltar por encima de ella para tirar, pero deben soltar el balón antes de tocar el suelo." />
+                          
+                    <!-- LÍNEA 7m (PENALTI) IZQUIERDA (Punto + Marca) -->
+                    <!-- CORRECCIÓN #9: Marcador de penalti como punto y no solo línea -->
+                    <line x1="172.5" y1="180" x2="172.5" y2="200" stroke="#FF8264" stroke-width="2" class="interactive-zone" tabindex="0" role="button" aria-label="Línea de 7 metros penalti izquierda" data-info="LÍNEA DE 7 METROS (PENALTI): Punto de lanzamiento directo para castigar faltas graves que impiden una oportunidad clara de gol." />
+                    <circle cx="172.5" cy="200" r="4" fill="#FF8264" class="interactive-zone" tabindex="0" role="button" aria-label="Punto de 7 metros izquierdo" data-info="LÍNEA DE 7 METROS (PENALTI): Punto de lanzamiento directo a 7 metros de la meta para castigar faltas graves." />
+                    
+                    <!-- LÍNEA 9m (GOL FRANCO) IZQUIERDA (Radio 157.5px) -->
+                    <path d="M 50 42.5 A 157.5 157.5 0 0 1 207.5 200 L 207.5 200 A 157.5 157.5 0 0 1 50 357.5" 
+                          fill="none" stroke="#FFD200" stroke-width="3" stroke-dasharray="8,6" class="interactive-zone" 
+                          tabindex="0" role="button" aria-label="Línea de 9 metros gol franco izquierda"
+                          data-info="LÍNEA DE 9 METROS (GOL FRANCO): Línea discontinua desde donde se reanuda el juego tras faltas comunes ordinarias de la defensa cometidas dentro de este perímetro." />
+
+
+                    <!-- PORTERÍA DERECHA -->
+                    <rect x="750" y="175" width="25" height="50" fill="none" stroke="#FF6B6B" stroke-width="4"/>
+                    
+                    <!-- LÍNEA 6m DERECHA (Radio 105px) -->
+                    <path d="M 750 95 A 105 105 0 0 0 645 200 L 645 200 A 105 105 0 0 0 750 305" 
+                          fill="none" stroke="#64FFDA" stroke-width="3" class="interactive-zone" 
+                          tabindex="0" role="button" aria-label="Línea de 6 metros derecha"
+                          data-info="LÍNEA DE 6 METROS (ÁREA DE PORTERÍA): Zona restrictiva de protección defensiva absoluta y uso exclusivo del portero." />
+                          
+                    <!-- LÍNEA 7m (PENALTI) DERECHA -->
+                    <line x1="627.5" y1="180" x2="627.5" y2="200" stroke="#FF8264" stroke-width="2" class="interactive-zone" tabindex="0" role="button" aria-label="Línea de 7 metros penalti derecha" data-info="LÍNEA DE 7 METROS: Marca exacta de ejecución de penaltis fijada a siete metros de distancia de la meta." />
+                    <circle cx="627.5" cy="200" r="4" fill="#FF8264" class="interactive-zone" tabindex="0" role="button" aria-label="Punto de 7 metros derecho" data-info="LÍNEA DE 7 METROS: Punto de lanzamiento directo a siete metros de distancia de la meta." />
+                    
+                    <!-- LÍNEA 9m (GOL FRANCO) DERECHA (Radio 157.5px) -->
+                    <path d="M 750 42.5 A 157.5 157.5 0 0 0 592.5 200 L 592.5 200 A 157.5 157.5 0 0 0 750 357.5" 
+                          fill="none" stroke="#FFD200" stroke-width="3" stroke-dasharray="8,6" class="interactive-zone" 
+                          tabindex="0" role="button" aria-label="Línea de 9 metros gol franco derecha"
+                          data-info="LÍNEA DE 9 METROS (GOL FRANCO): Perímetro táctico para barreras reglamentarias y reanudación de infracciones." />
+
+                    <!-- ETIQUETAS DE TEXTO -->
+                    <text x="155" y="110" class="cancha-label" fill="#64FFDA">Línea 6m</text>
+                    <text x="177" y="220" class="cancha-label" fill="#FF8264">Penalti 7m</text>
+                    <text x="210" y="72" class="cancha-label" fill="#FFD200">Gol Franco 9m</text>
+                    <text x="355" y="42" class="cancha-label" fill="#95A0C0" font-size="10">MEDIDA TOTAL: 40m x 20m</text>
+                    <text x="382" y="195" class="cancha-label" fill="#CCD6F6">Centro</text>
+                </svg>
+            </div>
+            <div id="cancha-tooltip-box" class="cancha-tooltip">
+                Posa el ratón sobre un área coloreada del diagrama de la cancha para desglosar sus especificaciones tácticas y reglamentarias.
+            </div>
+        </section>
+
+        <section id="reto" class="reveal-node" aria-labelledby="ttl-reto">
+            <h2 id="ttl-reto">El Reto Táctico</h2>
+            <div class="quiz-wrapper quiz-clearfix">
+                <div class="quiz-header">
+                    <span class="quiz-progress" id="quiz-track">Pregunta 1 de 3</span>
+                </div>
+                <div id="quiz-box">
+                    <p class="quiz-question" id="quiz-question-text">¿Cuántos pasos como máximo puede dar un jugador con el balón controlado en las manos sin botarlo?</p>
+                    <!-- CORRECCIÓN #4: Rol radiogroup para semántica ARIA del quiz -->
+                    <div class="quiz-options" id="quiz-options-container" role="radiogroup" aria-labelledby="quiz-question-text">
+                    </div>
+                    <div id="quiz-feedback-box" class="quiz-feedback"></div>
+                    <button class="next-btn" id="quiz-next-btn">Siguiente</button>
+                </div>
+            </div>
+        </section>
+
+        <footer class="app-footer" style="text-align: center; padding: 2rem; border-top: 1px solid #233554; margin-top: 3rem; color: #95A0C0; font-size: 0.9rem;">
+            <p>Creado por: <strong>Samantha Guerra Vásquez</strong></p>
+            <p style="margin-top: 0.5rem;">Diseño Instruccional y Desarrollo Web Integrado · Lineamientos DUA y WCAG AA</p>
+            <p style="font-size: 0.8rem; margin-top: 0.5rem; color: #56637D;">Asignatura de Educación Física y Deportes · 2026</p>
+        </footer>
+    </main>
+
+    <div class="pwa-toast" id="pwa-toast-element" role="alert" aria-live="assertive">
+        <p>Instala <strong>Balonmano Pro</strong> en tu pantalla de inicio para acceder de forma rápida y sin internet.</p>
+        <button class="pwa-btn" id="pwa-install-action">Instalar</button>
+        <button class="pwa-close" id="pwa-close-action" aria-label="Cerrar notificación">&times;</button>
+    </div>
+
+    <script>
+        /* --- A. SISTEMA DE REVELACIÓN FLUIDA (SCROLL ANIMATION ENGINE) --- */
+        const initScrollReveal = () => {
+            const elements = document.querySelectorAll('.reveal-node');
+            const observerOptions = { root: null, threshold: 0.12, rootMargin: "0px" };
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            elements.forEach(el => observer.observe(el));
+        };
+
+        /* --- B. INTERACTIVIDAD DE DIAGRAMA CANCHA (CONTIGÜIDAD ESPACIAL) --- */
+        const initCanchaInteractions = () => {
+            const zones = document.querySelectorAll('.interactive-zone');
+            const tooltipBox = document.getElementById('cancha-tooltip-box');
+            const defaultText = "Posa el ratón sobre un área coloreada del diagrama de la cancha para desglosar sus especificaciones tácticas y reglamentarias.";
+
+            zones.forEach(zone => {
+                const showInfo = () => {
+                    const info = zone.getAttribute('data-info');
+                    tooltipBox.textContent = info;
+                    tooltipBox.style.borderColor = zone.getAttribute('stroke');
+                };
+
+                const hideInfo = () => {
+                    tooltipBox.textContent = defaultText;
+                    tooltipBox.style.borderColor = 'var(--accent-cian)';
+                };
+
+                zone.addEventListener('mouseenter', showInfo);
+                zone.addEventListener('mouseleave', hideInfo);
+                zone.addEventListener('click', showInfo);
+                // Soporte para accesibilidad por teclado
+                zone.addEventListener('focus', showInfo);
+                zone.addEventListener('blur', hideInfo);
+                
+                // CORRECCIÓN #11: Soporte táctil explícito para dispositivos móviles
+                zone.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    showInfo();
+                }, { passive: false });
+                
+                zone.addEventListener('touchend', hideInfo);
+            });
+        };
+
+        /* --- C. BANCO DE PREGUNTAS Y MOTOR DEL RETO TÁCTICO (QUIZ DUA) --- */
+        const quizData = [
+            {
+                question: "¿Cuántos pasos como máximo puede dar un jugador con el balón controlado en las manos sin botarlo?",
+                options: ["Hasta 5 pasos consecutivos", "Exactamente 3 pasos", "Los que quiera en 5 segundos", "Ninguno, debe botar de inmediato"],
+                answer: 1,
+                feedbackCorrect: "¡Es exacto! La regla de oro del balonmano te permite dar un máximo de 3 pasos antes de tener que deshacerte de la pelota o botarla.",
+                feedbackIncorrect: "Incorrecto. Recuerda que el reglamento oficial limita estrictamente a un máximo de 3 pasos con el balón sujeto en tus manos."
+            },
+            {
+                question: "¿Qué sucede si un jugador atacante pisa la línea de 6 metros o entra al área con el balón?",
+                options: ["Se pita penalti a favor", "El juego continúa normalmente", "Se cobra falta y se otorga el balón al equipo defensor", "Es expulsión directa por dos minutos"],
+                answer: 2,
+                feedbackCorrect: "¡Perfecto estratega! El área de 6 metros es sagrada y exclusiva para el arquero. Pisar la zona anula la ventaja y entrega la posesión.",
+                feedbackIncorrect: "Falso. Recuerda las zonas restrictivas: la línea de 6 metros delimita el área del portero; ningún atacante puede pisar ese suelo."
+            },
+            {
+                question: "¿Qué características físicas diferencian comúnmente a los jugadores Extremos de los Pivotes centrales?",
+                options: ["Los extremos son siempre más altos y pesados", "Los extremos suelen ser más bajos, rápidos y elásticos para buscar tiros sin ángulo", "No hay diferencias de posición en balonmano", "Los extremos solo tienen permitido defender"],
+                answer: 1,
+                feedbackCorrect: "¡Brillante lectura táctica! Los extremos necesitan agilidad y elasticidad extrema para saltar desde las bandas laterales perfilándose sin apenas ángulo.",
+                feedbackIncorrect: "Incorrecto. La envergadura varía: los centrales y pivots manejan mayor altura y potencia (1.95 - 2m), mientras los extremos explotan la velocidad y elasticidad."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+
+        const loadQuizQuestion = () => {
+            const currentData = quizData[currentQuestionIdx];
+            document.getElementById('quiz-track').textContent = `Pregunta ${currentQuestionIdx + 1} de ${quizData.length}`;
+            document.getElementById('quiz-question-text').textContent = currentData.question;
+            
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = '';
+            
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            feedbackBox.style.display = 'none';
+            feedbackBox.className = 'quiz-feedback';
+            
+            document.getElementById('quiz-next-btn').style.display = 'none';
+
+            currentData.options.forEach((option, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.textContent = option;
+                // CORRECCIÓN #4: Roles ARIA de radio para lectores de pantalla
+                btn.setAttribute('role', 'radio');
+                btn.setAttribute('aria-checked', 'false');
+                btn.addEventListener('click', () => handleOptionSelection(idx, btn));
+                optionsContainer.appendChild(btn);
+            });
+        };
+
+        const handleOptionSelection = (selectedIdx, selectedBtn) => {
+            const currentData = quizData[currentQuestionIdx];
+            const allButtons = document.querySelectorAll('.quiz-options .option-btn');
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            
+            // Bloquear otras interacciones en la misma pregunta
+            allButtons.forEach(btn => btn.setAttribute('disabled', 'true'));
+
+            // CORRECCIÓN #4: Marcar ARIA checked
+            selectedBtn.setAttribute('aria-checked', 'true');
+
+            if (selectedIdx === currentData.answer) {
+                selectedBtn.classList.add('correct');
+                feedbackBox.textContent = currentData.feedbackCorrect;
+                feedbackBox.classList.add('success');
+            } else {
+                selectedBtn.classList.add('incorrect');
+                // Mostrar también cuál era la correcta pedagógicamente
+                allButtons[currentData.answer].classList.add('correct');
+                allButtons[currentData.answer].setAttribute('aria-checked', 'true');
+                feedbackBox.textContent = currentData.feedbackIncorrect;
+                feedbackBox.classList.add('error');
+            }
+
+            document.getElementById('quiz-next-btn').style.display = 'block';
+        };
+
+        /* CORRECCIÓN #12: Refactorización limpia del flujo de reinicio */
+        const showQuizComplete = () => {
+            document.getElementById('quiz-track').textContent = "RETO COMPLETADO";
+            document.getElementById('quiz-question-text').textContent = "¡Excelente! Has analizado los principios fundamentales del juego y la táctica como un profesional.";
+            document.getElementById('quiz-options-container').innerHTML = '';
+            document.getElementById('quiz-feedback-box').style.display = 'none';
+
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.textContent = "Reiniciar Reto";
+            nextBtn.style.display = 'block';
+            
+            // Reemplazamos el manejador temporalmente para el reinicio
+            nextBtn.onclick = () => {
+                currentQuestionIdx = 0;
+                nextBtn.textContent = "Siguiente";
+                nextBtn.onclick = handleNextClick; // Restauramos el flujo normal
+                loadQuizQuestion();
+            };
+        };
+
+        const handleNextClick = () => {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuizQuestion();
+            } else {
+                showQuizComplete();
+            }
+        };
+
+        const setupQuizEngine = () => {
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.addEventListener('click', handleNextClick);
+            loadQuizQuestion();
+        };
+
+        /* --- D. MOTOR PROGRESIVO DE INSTALACIÓN PWA --- */
+        /* CORRECCIÓN #5: Eliminado el Service Worker falso con Blob URL 
+           (Los navegadores bloquean SW desde blob: por política de origen).
+           Para habilitar caché offline real, sirve un archivo 'sw.js' independiente 
+           y descomenta el registro a continuación: */
+        
+        /*
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+              .then(reg => console.log('SW registrado:', reg.scope))
+              .catch(err => console.log('Fallo registro SW:', err));
+        }
+        */
+
+        const initPWAInstallBanner = () => {
+            let deferredPrompt;
+            const toast = document.getElementById('pwa-toast-element');
+            const installBtn = document.getElementById('pwa-install-action');
+            const closeBtn = document.getElementById('pwa-close-action');
+
+            window.addEventListener('beforeinstallprompt', (e) => {
+                e.preventDefault();
+                deferredPrompt = e;
+                setTimeout(() => {
+                    toast.classList.add('show');
+                }, 3000);
+            });
+
+            installBtn.addEventListener('click', async () => {
+                if (deferredPrompt) {
+                    deferredPrompt.prompt();
+                    const { outcome } = await deferredPrompt.userChoice;
+                    deferredPrompt = null;
+                    toast.classList.remove('show');
+                }
+            });
+
+            closeBtn.addEventListener('click', () => {
+                toast.classList.remove('show');
+            });
+        };
+
+        /* --- E. ENTRADA DE INICIALIZACIÓN GLOBAL ONLOAD --- */
+        window.addEventListener('DOMContentLoaded', () => {
+            initScrollReveal();
+            initCanchaInteractions();
+            setupQuizEngine();
+            initPWAInstallBanner();
+        });
+    </script>
+</body>
+</html>
